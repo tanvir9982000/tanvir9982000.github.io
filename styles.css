@@ -180,3 +180,82 @@ p { color: var(--muted); }
 .blog-card p { max-width: 700px; }
 .text-link { display: inline-flex; margin-top: 24px; color: var(--brand); font-weight: 800; }
 .text-link:hover { color: var(--brand-dark); }
+
+/* Employer logo strip */
+.company-intro {
+  padding-top: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.company-row {
+  gap: 0;
+  padding: 8px 0 18px;
+}
+.company-logo {
+  min-height: 92px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-right: 1px solid var(--line);
+}
+.company-logo:last-child { border-right: 0; }
+.company-logo img {
+  display: block;
+  max-width: 145px;
+  max-height: 42px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: .68;
+  transition: filter .22s ease, opacity .22s ease, transform .22s ease;
+}
+.company-logo:hover img {
+  filter: grayscale(0);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.company-logo-tamu img { max-height: 34px; }
+.company-logo-tamu > span {
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 700;
+}
+.company-wordmark > span {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: .10em;
+  color: #43536b;
+  opacity: .75;
+  transition: opacity .22s ease, transform .22s ease;
+}
+.company-wordmark:hover > span { opacity: 1; transform: translateY(-2px); }
+
+/* Full-name brand treatment */
+.brand {
+  white-space: nowrap;
+  letter-spacing: -.025em;
+  font-size: 1.18rem;
+}
+
+@media (max-width: 960px) {
+  .company-logo { border-bottom: 1px solid var(--line); }
+  .company-logo:nth-child(3) { border-right: 0; }
+  .company-logo:nth-child(4), .company-logo:nth-child(5) { border-bottom: 0; }
+}
+
+@media (max-width: 760px) {
+  .company-logo, .company-logo:nth-child(3), .company-logo:nth-child(4) {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .company-logo:last-child { border-bottom: 0; }
+}
