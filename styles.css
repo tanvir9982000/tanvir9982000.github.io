@@ -480,3 +480,28 @@ p { color: var(--muted); }
   .publication-row { grid-template-columns: 1fr; gap: 5px; padding: 19px 0; }
   .company-logo { border-right: 0; }
 }
+
+
+/* Cosasco official logo treatment */
+.company-logo-cosasco img {
+  max-height: 44px;
+  max-width: 150px;
+  border-radius: 4px;
+  filter: grayscale(1);
+  opacity: .72;
+}
+.company-logo-cosasco:hover img {
+  filter: grayscale(0);
+  opacity: 1;
+}
+.experience-logo-cosasco {
+  background: #0c2b3b;
+  border-color: #0c2b3b;
+  padding: 5px;
+}
+.experience-logo-cosasco img {
+  filter: none;
+  opacity: 1;
+  max-height: 34px;
+  border-radius: 3px;
+}
