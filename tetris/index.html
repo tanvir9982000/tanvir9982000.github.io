@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c111d">
+    <title>Tetris</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="game.js"></script>
+    <script defer src="audio.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="header-content">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <h1>Tetris</h1>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="sound" aria-label="Mute sound" aria-pressed="false">Sound on</button>
+                <button type="button" id="pause" disabled>Pause</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="game-layout">
+        <div class="left-rail">
+            <section class="panel stats" aria-label="Game statistics">
+                <div class="score-card">
+                    <h2>Score</h2>
+                    <span id="score" class="score">000000</span>
+                    <span id="points" class="points" hidden></span>
+                </div>
+                <div class="metrics">
+                    <div><h2>Level</h2><span id="level">01</span></div>
+                    <div><h2>Lines</h2><span id="lines">00</span></div>
+                </div>
+            </section>
+
+            <section class="panel keys" aria-labelledby="keys-title">
+                <h2 id="keys-title">Controls</h2>
+                <dl>
+                    <div><dt>Move</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+                    <div><dt>Rotate right</dt><dd><kbd>↑</kbd> <kbd>X</kbd></dd></div>
+                    <div><dt>Rotate left</dt><dd><kbd>Z</kbd></dd></div>
+                    <div><dt>Soft drop</dt><dd><kbd>↓</kbd></dd></div>
+                    <div><dt>Hard drop</dt><dd><kbd>Space</kbd></dd></div>
+                    <div><dt>Hold</dt><dd><kbd>C</kbd></dd></div>
+                    <div><dt>Pause</dt><dd><kbd>Esc</kbd> <kbd>P</kbd></dd></div>
+                    <div><dt>Sound</dt><dd><kbd>M</kbd></dd></div>
+                </dl>
+            </section>
+        </div>
+
+        <section id="stage" class="stage" aria-label="Tetris playfield" tabindex="-1">
+            <div class="well">
+                <canvas id="board" width="300" height="600" role="img" aria-label="Tetris board">Tetris requires a browser with canvas support.</canvas>
+                <div id="overlay" class="overlay">
+                    <div class="overlay-card">
+                        <h2 id="status">Ready to play?</h2>
+                        <p id="summary" hidden></p>
+                        <button type="button" id="start" class="primary">Start game</button>
+                        <span class="enter-hint"><kbd>Enter</kbd></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="right-rail">
+            <div class="pieces">
+                <section class="panel next" aria-labelledby="next-title">
+                    <h2 id="next-title">Next</h2>
+                    <canvas class="preview" width="120" height="55" role="img" aria-label="Next piece"></canvas>
+                    <div class="next-pair">
+                        <canvas class="preview" width="60" height="40" role="img" aria-label="Second piece"></canvas>
+                        <canvas class="preview" width="60" height="40" role="img" aria-label="Third piece"></canvas>
+                    </div>
+                </section>
+                <section class="panel hold" aria-labelledby="hold-title">
+                    <div class="hold-heading"><h2 id="hold-title">Hold</h2><kbd>C</kbd></div>
+                    <canvas id="held" width="120" height="50" role="img" aria-label="Hold empty"></canvas>
+                    <span id="hold-state" class="hold-state">Empty</span>
+                </section>
+            </div>
+
+            <section class="panel specials" aria-labelledby="specials-title">
+                <h2 id="specials-title">Special pieces</h2>
+                <div class="special">
+                    <span class="special-icon water-icon" aria-hidden="true"></span>
+                    <div><h3>Waterdrop</h3><p>Fills the lowest gap in its column.</p></div>
+                </div>
+                <div class="special">
+                    <span class="special-icon blast-icon" aria-hidden="true"></span>
+                    <div><h3>Blast</h3><p>Clears the blocks sharing an edge with it.</p></div>
+                </div>
+            </section>
+        </div>
+
+        <section class="touch-controls" aria-label="Touch controls">
+            <button type="button" data-action="left" aria-label="Move left">←</button>
+            <button type="button" data-action="soft" aria-label="Soft drop">↓</button>
+            <button type="button" data-action="right" aria-label="Move right">→</button>
+            <button type="button" data-action="ccw" aria-label="Rotate left">↶</button>
+            <button type="button" data-action="cw" aria-label="Rotate right">↷</button>
+            <button type="button" data-action="hold">Hold</button>
+            <button type="button" data-action="hard" class="touch-drop" aria-label="Hard drop">Drop</button>
+        </section>
+    </main>
+
+    <footer>© 2026 Tanvir Rahman</footer>
+</body>
+</html>
